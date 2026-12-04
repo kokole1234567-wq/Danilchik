@@ -25,6 +25,15 @@
   filter: blur(42px);
 }
 
+.bg-svg-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  background-repeat: repeat;
+  background-size: 46px 46px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46' fill='none'%3E%3Cg stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Gift 1 (top-left, gold) --%3E%3Crect x='5' y='8.5' width='12' height='9.5' rx='1.5' stroke='%23fbbf24' stroke-width='1.3'/%3E%3Crect x='4' y='6.5' width='14' height='2.8' rx='1' stroke='%23fbbf24' stroke-width='1.2'/%3E%3Cline x1='11' y1='6.5' x2='11' y2='18' stroke='%23fde047' stroke-width='1.1'/%3E%3Cpath d='M11 6.5 C9.2 4 6.5 4.2 7 6.2 C7.3 7 9.5 6.8 11 6.5 Z M11 6.5 C12.8 4 15.5 4.2 15 6.2 C14.7 7 12.5 6.8 11 6.5 Z' stroke='%23fde047' stroke-width='1.1'/%3E%3C!-- Sparkle Star (top-right, cyan-gold) --%3E%3Cpath d='M34.5 5.5 L36.1 10.1 L40.7 11.7 L36.1 13.3 L34.5 17.9 L32.9 13.3 L28.3 11.7 L32.9 10.1 Z' stroke='%2338bdf8' stroke-width='1.2' fill='rgba(56,189,248,0.12)'/%3E%3C!-- 5-point Star (bottom-left, amber) --%3E%3Cpath d='M11 28.5 L12.6 32 L16.4 32.4 L13.5 34.9 L14.4 38.6 L11 36.6 L7.6 38.6 L8.5 34.9 L5.6 32.4 L9.4 32 Z' stroke='%23fbbf24' stroke-width='1.2' fill='rgba(251,191,36,0.12)'/%3E%3C!-- Gift 2 (bottom-right, rose) --%3E%3Crect x='28.5' y='31.5' width='12' height='9.5' rx='1.5' stroke='%23fb7185' stroke-width='1.3'/%3E%3Crect x='27.5' y='29.5' width='14' height='2.8' rx='1' stroke='%23fb7185' stroke-width='1.2'/%3E%3Cline x1='34.5' y1='29.5' x2='34.5' y2='41' stroke='%23fda4af' stroke-width='1.1'/%3E%3Cpath d='M34.5 29.5 C32.7 27 30 27.2 30.5 29.2 C30.8 30 33 29.8 34.5 29.5 Z M34.5 29.5 C36.3 27 39 27.2 38.5 29.2 C38.2 30 36 29.8 34.5 29.5 Z' stroke='%23fda4af' stroke-width='1.1'/%3E%3C!-- Mini Twinkles --%3E%3Ccircle cx='23' cy='23' r='1' fill='%23fde047'/%3E%3Ccircle cx='23' cy='4' r='0.8' fill='%23fda4af'/%3E%3Ccircle cx='4' cy='23' r='0.8' fill='%2338bdf8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
 /* ==================== FESTIVE GLASSMORPHISM CARDS ==================== */
 .glass-card {
   background: linear-gradient(165deg, rgba(17, 25, 44, 0.78), rgba(9, 14, 26, 0.88));
