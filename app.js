@@ -2017,6 +2017,7 @@
   let tankAutoRotate = false;
   let tankRenderMode = 'camo';
   let tankBaseCenterY = 1.0;
+  let tankMuzzleX = 0;
   let tankMuzzleZ = 3.1;
   let tankMuzzleY = 1.48;
   let tankAnimatedBulbs = [];
@@ -2152,20 +2153,20 @@
     }
 
     // 3D Muzzle Flash Sphere + Shockwave Ring + Forward Sparks
-    const flashGeo = new THREE.SphereGeometry(0.56, 16, 16);
+    const flashGeo = new THREE.SphereGeometry(0.52, 16, 16);
     const flashMat = new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.98 });
     const flashMesh = new THREE.Mesh(flashGeo, flashMat);
-    flashMesh.position.set(0, tankMuzzleY, tankMuzzleZ);
+    flashMesh.position.set(tankMuzzleX, tankMuzzleY, tankMuzzleZ);
     tankScene.add(flashMesh);
 
     const ringGeo = new THREE.RingGeometry(0.24, 0.45, 24);
     const ringMat = new THREE.MeshBasicMaterial({ color: 0xff8c00, side: THREE.DoubleSide, transparent: true, opacity: 0.95 });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    ringMesh.position.set(0, tankMuzzleY, tankMuzzleZ + 0.1);
+    ringMesh.position.set(tankMuzzleX, tankMuzzleY, tankMuzzleZ + 0.1);
     tankScene.add(ringMesh);
 
     const blastLight = new THREE.PointLight(0xffb703, 4.2, 16);
-    blastLight.position.set(0, tankMuzzleY, tankMuzzleZ + 0.45);
+    blastLight.position.set(tankMuzzleX, tankMuzzleY, tankMuzzleZ + 0.45);
     tankScene.add(blastLight);
 
     const sparks = [];
@@ -2174,7 +2175,7 @@
         new THREE.BoxGeometry(0.065, 0.065, 0.2),
         new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0x00e5ff : 0xfbbf24, transparent: true, opacity: 1 })
       );
-      sp.position.set(0, tankMuzzleY, tankMuzzleZ);
+      sp.position.set(tankMuzzleX, tankMuzzleY, tankMuzzleZ);
       const vx = (Math.random() - 0.5) * 0.16;
       const vy = (Math.random() - 0.3) * 0.12;
       const vz = 0.24 + Math.random() * 0.28;
@@ -3108,13 +3109,41 @@
       tankRootGroup = new THREE.Group();
       tankRootGroup.add(obj);
       tankScene.add(tankRootGroup);
+      tankRootGroup.updateMatrixWorld(true);
 
       const scaledBox = new THREE.Box3().setFromObject(tankRootGroup);
       const scaledSize = new THREE.Vector3();
       scaledBox.getSize(scaledSize);
       tankBaseCenterY = Math.max(0.8, (scaledBox.min.y + scaledBox.max.y) * 0.45);
-      tankMuzzleZ = scaledBox.max.z + 0.08;
-      tankMuzzleY = scaledBox.min.y + scaledSize.y * 0.62;
+
+      // Find exact tip of the 125mm gun barrel (vertices near max.z)
+      let tipSumX = 0;
+      let tipSumY = 0;
+      let tipCount = 0;
+      const tipThresholdZ = scaledBox.max.z - 0.08;
+      const tmpV = new THREE.Vector3();
+      tankRootGroup.traverse((child) => {
+        if (child.isMesh && child.geometry && child.geometry.attributes && child.geometry.attributes.position) {
+          const posAttr = child.geometry.attributes.position;
+          for (let i = 0; i < posAttr.count; i++) {
+            tmpV.fromBufferAttribute(posAttr, i).applyMatrix4(child.matrixWorld);
+            if (tmpV.z >= tipThresholdZ) {
+              tipSumX += tmpV.x;
+              tipSumY += tmpV.y;
+              tipCount++;
+            }
+          }
+        }
+      });
+
+      tankMuzzleZ = scaledBox.max.z + 0.04;
+      if (tipCount > 0) {
+        tankMuzzleX = tipSumX / tipCount;
+        tankMuzzleY = tipSumY / tipCount;
+      } else {
+        tankMuzzleX = 0;
+        tankMuzzleY = scaledBox.min.y + scaledSize.y * 0.45;
+      }
 
       applyTankCameraPreset('hero', true);
       setTankRenderMode(tankRenderMode);
