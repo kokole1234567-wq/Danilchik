@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С Днём Рождения, Данильчик! — ДР 2026</title>
+
+  <!-- Google Fonts: Chakra Petch, Inter, Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            hud: ['"Chakra Petch"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            display: ['"Montserrat"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070b14',
+              900: '#0e1628',
+              800: '#16223b',
+              700: '#1e3054',
+            },
+            hud: {
+              cyan: '#38bdf8',
+              sky: '#38bdf8',
+              amber: '#f59e0b',
+              gold: '#fbbf24',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- canvas-confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Three.js + OBJ/MTL Loaders + OrbitControls (UMD, works on file:///) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-[#070b14] text-slate-100 font-sans min-h-screen overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-200">
+  <!-- ==================== FESTIVE INTRO SPLASH SCREEN ==================== -->
+  <div id="intro-splash" class="intro-splash fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="intro-bg-orbs pointer-events-none" aria-hidden="true">
+      <span class="intro-orb intro-orb-gold"></span>
+      <span class="intro-orb intro-orb-rose"></span>
+      <span class="intro-orb intro-orb-cyan"></span>
+    </div>
+
+    <!-- Floating Balloons on Intro -->
+    <div class="pointer-events-none hidden sm:block" aria-hidden="true">
+      <div class="balloon-wrap" style="left: 5%; top: 14%; opacity: 0.88;">
+        <svg class="w-16 h-24 drop-shadow-[0_10px_24px_rgba(245,158,11,0.45)]" viewBox="0 0 64 96" fill="none">
+          <defs>
+            <radialGradient id="introBal1" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="45%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </radialGradient>
+          </defs>
+          <path d="M32 62 C30 74, 36 82, 31 95" stroke="rgba(251,191,36,0.65)" stroke-width="1.5" fill="none"/>
+          <ellipse cx="32" cy="31" rx="22" ry="27" fill="url(#introBal1)"/>
+          <polygon points="29,57 35,57 32,62" fill="#d97706"/>
+          <ellipse cx="23" cy="21" rx="5" ry="9" transform="rotate(-20 23 21)" fill="rgba(255,255,255,0.5)"/>
+        </svg>
+      </div>
+      <div class="balloon-wrap" style="right: 5%; top: 16%; animation-delay: 1s; opacity: 0.88;">
+        <svg class="w-16 h-24 drop-shadow-[0_10px_24px_rgba(244,63,94,0.45)]" viewBox="0 0 64 96" fill="none">
+          <defs>
+            <radialGradient id="introBal2" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fecdd3"/>
+              <stop offset="45%" stop-color="#f43f5e"/>
+              <stop offset="100%" stop-color="#881337"/>
+            </radialGradient>
+          </defs>
+          <path d="M32 62 C29 74, 35 82, 31 95" stroke="rgba(251,113,133,0.65)" stroke-width="1.5" fill="none"/>
+          <ellipse cx="32" cy="31" rx="22" ry="27" fill="url(#introBal2)"/>
+          <polygon points="29,57 35,57 32,62" fill="#e11d48"/>
+          <ellipse cx="23" cy="21" rx="5" ry="9" transform="rotate(-20 23 21)" fill="rgba(255,255,255,0.5)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Central Luxury Greeting Card -->
+    <div class="intro-card relative z-10 max-w-3xl w-full px-6 py-8 sm:px-12 sm:py-11 text-center">
+      <div class="mx-auto w-14 h-14 rounded-full bg-gradient-to-br from-amber-400/25 via-amber-500/15 to-rose-500/20 border border-amber-400/60 flex items-center justify-center mb-4 shadow-[0_0_28px_rgba(251,191,36,0.3)]">
+        <span class="text-2xl text-amber-300 drop-shadow-[0_0_10px_rgba(251,191,36,0.8)]">✨</span>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/15 border border-amber-400/45 text-amber-200 font-display text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-4 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+        <span>🎂</span>
+        <span>Особое Поздравление • ДР 2026</span>
+        <span>🥂</span>
+      </div>
+
+      <h1 class="font-serif italic font-bold text-3xl sm:text-5xl bg-gradient-to-r from-amber-200 via-yellow-300 to-rose-300 bg-clip-text text-transparent drop-shadow-[0_2px_18px_rgba(251,191,36,0.32)] mb-5">
+        С Днём Рождения, Данильчик!
+      </h1>
+
+      <div class="w-28 h-px mx-auto bg-gradient-to-r from-transparent via-amber-400/80 to-transparent mb-5"></div>
+
+      <p class="font-serif text-lg sm:text-2xl leading-relaxed sm:leading-relaxed text-amber-50/95 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] mb-7">
+        «Данильчик, поздравляю тебя с великим днем рождения великого человека, желаю иметь безупречное здоровье, набраться сил для войны с кик-боксингом и всегда иметь таких девочек, как Ирочка, которые будут готовы стать твоими рабынями. С днем рождения!»
+      </p>
+
+      <div class="w-28 h-px mx-auto bg-gradient-to-r from-transparent via-rose-400/75 to-transparent mb-6"></div>
+
+      <div class="flex flex-col items-center gap-2.5">
+        <button
+          id="enter-site-btn"
+          type="button"
+          class="intro-enter-btn font-display font-bold text-sm sm:text-base tracking-widest uppercase px-10 py-3.5 rounded-full text-navy-950 cursor-pointer inline-flex items-center gap-2.5"
+        >
+          <span>Открыть поздравление</span>
+          <span aria-hidden="true">✨</span>
+        </button>
+        <span class="font-sans text-[11px] tracking-wider text-slate-400">или нажми Enter</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Festive Background -->
+  <div id="bg-universe" class="bg-universe fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div class="bg-aurora-layer"></div>
+    <canvas id="bg-sparks-canvas" class="absolute inset-0 w-full h-full"></canvas>
+  </div>
+  <div id="rising-balloons-container" class="fixed inset-0 pointer-events-none z-[52] overflow-hidden"></div>
+
+  <!-- Toast / Achievement Notification Container -->
+  <div id="achievement-toast-container" class="fixed top-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none max-w-[300px] w-[calc(100%-2rem)]"></div>
+
+  <!-- ==================== MINIMALIST FESTIVE SHELL ==================== -->
+  <div id="app-shell" class="relative z-10 flex flex-col min-h-screen max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 gap-5">
+
+    <!-- Clean Glass Header -->
+    <header class="glass-card px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 relative z-30">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400/25 to-rose-500/20 border border-amber-400/40 flex items-center justify-center text-base shadow-[0_0_16px_rgba(251,191,36,0.2)]">
+          🎂
+        </span>
+        <div>
+          <div class="font-display font-bold text-sm sm:text-base text-white tracking-tight leading-tight">
+            Данильчик <span class="text-amber-400">• ДР 2026</span>
+          </div>
+          <div class="text-[11px] text-slate-400 hidden sm:block">Праздничная открытка и подарок</div>
+        </div>
+      </div>
+
+      <!-- 4 Clean Category Tabs -->
+      <nav class="flex flex-wrap items-center gap-1 bg-white/[0.04] p-1 rounded-xl border border-white/[0.06]" role="tablist" aria-label="Разделы поздравления">
+        <button type="button" role="tab" data-tab="home" class="nav-tab active" aria-selected="true">
+          Главная
+        </button>
+        <button type="button" role="tab" data-tab="gift" class="nav-tab" aria-selected="false">
+          🎁 Подарок
+        </button>
+        <button type="button" role="tab" data-tab="fun" class="nav-tab" aria-selected="false">
+          🎉 Интерактивы
+        </button>
+        <button type="button" role="tab" data-tab="wishes" class="nav-tab" aria-selected="false">
+          💌 Пожелания и команда
+        </button>
+      </nav>
+
+      <!-- Right Actions: "Ещё" Dropdown & Sound Toggle -->
+      <div class="flex items-center gap-2 relative">
+        <!-- More Dropdown -->
+        <div class="relative">
+          <button
+            id="more-menu-btn"
+            type="button"
+            class="pill-btn px-3 py-1.5 text-xs font-medium text-slate-200 hover:text-white flex items-center gap-1.5 cursor-pointer"
+            aria-expanded="false"
+          >
+            <span>Ещё</span>
+            <span class="text-[10px] opacity-70">▾</span>
+          </button>
+
+          <div
+            id="more-menu-dropdown"
+            class="hidden absolute right-0 mt-2 w-60 glass-card p-2 shadow-2xl border border-white/15 z-50 flex flex-col gap-1"
+          >
+            <div class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Режимы фото
+            </div>
+            <button
+              id="xray-toggle-btn"
+              type="button"
+              class="more-item-btn"
+            >
+              <span>🔍 Рентген фото</span>
+              <span id="xray-pill-state" class="text-[10px] text-slate-400">выкл</span>
+            </button>
+            <button
+              id="thermal-toggle-btn"
+              type="button"
+              class="more-item-btn"
+            >
+              <span>🎯 Тепловизор фото</span>
+              <span id="thermal-pill-state" class="text-[10px] text-slate-400">выкл</span>
+            </button>
+
+            <div class="h-px bg-white/10 my-1"></div>
+            <div class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              Дополнительно
+            </div>
+            <button id="open-achievements-btn" type="button" class="more-item-btn">
+              <span>🏆 Достижения</span>
+              <span id="nav-ach-badge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">0/8</span>
+            </button>
+            <button id="open-extras-btn" type="button" class="more-item-btn">
+              <span>📻 Радиочат и задания</span>
+              <span class="text-[10px] text-slate-400">открыть</span>
+            </button>
+            <button id="party-mode-btn" type="button" class="more-item-btn">
+              <span>🎈 Шары и конфетти</span>
+              <span class="text-[10px] text-amber-300">запуск</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sound Toggle (ON by default) -->
+        <button
+          id="sound-toggle"
+          type="button"
+          class="pill-btn px-3 py-1.5 text-xs font-medium text-amber-200 border-amber-400/35 bg-amber-500/10 hover:bg-amber-500/20 flex items-center gap-1.5 cursor-pointer"
+          title="Включить или выключить звук"
+        >
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden sm:inline">Звук: ВКЛ</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- TAB 1: ГЛАВНАЯ (2-Column Festive Hero) -->
+      <section id="tab-home" class="tab-panel active flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+        <!-- LEFT/CENTER: Large Full-Bleed Photo Showcase -->
+        <div class="lg:col-span-7 glass-card p-3 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <!-- Person Switcher -->
+            <div class="inline-flex items-center bg-white/[0.04] border border-white/10 p-1 rounded-xl gap-1">
+              <button type="button" class="unit-switch-btn active" data-unit="danilchik">
+                🦁 Данильчик
+              </button>
+              <button type="button" class="unit-switch-btn" data-unit="irochka">
+                ⚡ Ирочка
+              </button>
+            </div>
+
+            <span id="xray-status-badge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-medium bg-cyan-500/15 border border-cyan-400/35 text-cyan-200">
+              ОБЗОР
+            </span>
+          </div>
+
+          <!-- Full-Bleed Photo Frame -->
+          <div id="viewport-frame" class="relative flex-1 min-h-[380px] sm:min-h-[470px] rounded-2xl overflow-hidden bg-[#060b16] border border-white/10 group">
+            <!-- Subtle Radar / Halo Reticles over photo -->
+            <div id="hero-radar-reticles" class="pointer-events-none absolute inset-0 flex items-center justify-center z-[12] opacity-40 transition-opacity duration-300" aria-hidden="true">
+              <div class="hero-radar-ring w-[290px] h-[290px] sm:w-[370px] sm:h-[370px] rounded-full border border-dashed border-amber-300/35"></div>
+              <div class="hero-radar-ring-inner absolute w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] rounded-full border border-white/15"></div>
+            </div>
+
+            <!-- Portrait Stage -->
+            <div id="stage-portrait-view" class="absolute inset-0 z-10 w-full h-full">
+              <div id="portrait-card-wrap" class="portrait-pedestal-card relative w-full h-full cursor-pointer" title="Нажми для праздничного эффекта!">
+                <img
+                  id="hero-photo"
+                  src="./danilchik.png"
+                  alt="Данильчик — Именинник 2026"
+                  class="w-full h-full object-cover object-[50%_18%] transition-all duration-500"
+                />
+                <div class="xray-tint-layer absolute inset-0 pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060b16]/90 via-[#060b16]/35 to-transparent pointer-events-none"></div>
+                <div id="portrait-caption" class="absolute bottom-3.5 inset-x-4 z-[15] flex items-center justify-between text-xs pointer-events-none">
+                  <span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-white font-medium">Данильчик</span>
+                  <span class="px-3 py-1 rounded-full bg-amber-500/20 backdrop-blur-md border border-amber-400/40 text-amber-200 font-medium">Именинник ★</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scan Flash & Jet Flyby (kept for fun click/Irochka effects) -->
+            <div id="unit-scan-flash" class="unit-scan-flash hidden"></div>
+            <div id="jet-flyby-layer" class="absolute inset-0 z-25 pointer-events-none overflow-hidden"></div>
+
+            <!-- X-RAY OVERLAY -->
+            <div id="xray-overlay" class="xray-overlay absolute inset-0 z-20 pointer-events-none opacity-0 transition-opacity duration-300">
+              <div class="xray-scanline"></div>
+              <div class="xray-grid"></div>
+              <div id="xray-pins-container" class="absolute inset-0"></div>
+            </div>
+
+            <!-- THERMAL VISION OVERLAY -->
+            <div id="thermal-overlay" class="thermal-overlay absolute inset-0 z-20 pointer-events-none opacity-0 transition-opacity duration-300 flex items-center justify-center">
+              <div class="absolute inset-0 border-2 border-amber-300/25"></div>
+              <div class="w-44 h-44 border border-amber-300/35 rounded-full flex items-center justify-center">
+                <div class="w-2.5 h-2.5 border border-amber-200"></div>
+              </div>
+              <div class="absolute top-3 left-3 text-[11px] text-amber-200 bg-black/65 backdrop-blur px-2.5 py-1 rounded-full border border-amber-400/35">
+                🎯 Тепловизор • +100% тепла
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Clean Festive Greeting Card -->
+        <aside class="lg:col-span-5 glass-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="unit-badge-primary" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/35">
+                ✨ День Рождения 2026
+              </span>
+              <span id="unit-badge-secondary" class="px-3 py-1 rounded-full text-[11px] font-medium bg-white/[0.06] text-slate-300 border border-white/10">
+                Главный герой
+              </span>
+            </div>
+
+            <div>
+              <h1 id="unit-title" class="font-serif italic font-bold text-2xl sm:text-3xl text-white leading-snug">
+                С Днём Рождения, Данильчик!
+              </h1>
+              <p id="unit-subtitle" class="text-sm text-amber-300/90 mt-1 font-medium">
+                Желаем здоровья, сил, ярких побед и кайфового года
+              </p>
+            </div>
+
+            <div class="h-px bg-gradient-to-r from-amber-400/35 via-white/10 to-transparent"></div>
+
+            <p id="unit-bonus-desc" class="text-sm text-slate-300 leading-relaxed">
+              Пусть каждый день приносит мощный заряд энергии, крутые победы над кик-боксингом и жизни, верных друзей рядом и супер-поддержку от Ирочки!
+            </p>
+
+            <!-- Minimal Highlights -->
+            <div id="unit-stats-list" class="grid grid-cols-2 gap-2.5 pt-1">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Primary Festive Actions -->
+          <div class="space-y-2.5 pt-2">
+            <button
+              id="home-open-gift-btn"
+              type="button"
+              class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-400 hover:brightness-110 text-navy-950 font-display font-bold text-sm tracking-wide shadow-[0_10px_30px_rgba(245,158,11,0.3)] transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>🎁</span>
+              <span>Открыть подарок T-72AV</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                id="to-battle-btn"
+                type="button"
+                class="py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-white font-medium text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <span>🎆</span>
+                <span>Салют!</span>
+              </button>
+              <button
+                id="unit-special-action-btn"
+                type="button"
+                class="py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-amber-200 font-medium text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-1.5"
+              >
+                <span id="unit-special-icon">🥊</span>
+                <span id="unit-special-label">Эффект</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- TAB 2: ПОДАРОК (Sealed -> T-72AV 3D Gift Showcase) -->
+      <section id="tab-gift" class="tab-panel hidden flex-1 flex flex-col justify-center">
+        <!-- SEALED GIFT STATE -->
+        <div id="gift-sealed-view" class="glass-card p-6 sm:p-10 max-w-2xl mx-auto w-full text-center space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-semibold tracking-wider uppercase">
+            <span>🔒</span>
+            <span>Запечатанный подарок • ДР 2026</span>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="font-serif italic font-bold text-3xl sm:text-4xl text-white">
+              Главный подарок ждёт тебя!
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
+              Мы тщательно упаковали для тебя кое-что по-настоящему легендарное. Сорви ленту и узнай, что внутри!
+            </p>
+          </div>
+
+          <!-- Sealed Gift Box Visual -->
+          <div class="py-8 px-6 rounded-2xl bg-white/[0.03] border border-amber-400/25 max-w-md mx-auto relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(251,191,36,0.14),transparent_68%)] pointer-events-none"></div>
+            <div class="gift-wobble text-7xl sm:text-8xl select-none drop-shadow-[0_0_28px_rgba(251,191,36,0.55)]">
+              🎁
+            </div>
+            <div class="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-xs text-amber-200/90">
+              <span>✨</span>
+              <span>Секретный контейнер • Не вскрыто</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button
+              id="prominent-gift-btn"
+              type="button"
+              class="py-3.5 px-8 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-400 hover:brightness-110 text-navy-950 font-display font-bold text-sm tracking-wide shadow-[0_10px_32px_rgba(245,158,11,0.35)] transition cursor-pointer"
+            >
+              🎁 Открыть коробку с подарком
+            </button>
+          </div>
+        </div>
+
+        <!-- UNSEALED / OPENED GIFT STATE -->
+        <div id="gift-opened-view" class="hidden glass-card p-6 sm:p-10 max-w-4xl mx-auto w-full text-center space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-semibold tracking-wider uppercase">
+            <span>🎉</span>
+            <span>Подарок распакован!</span>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="font-serif italic font-bold text-3xl sm:text-4xl text-white">
+              T-72AV (TURMS-T) — Твой личный 3D-подарок
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
+              Мы подготовили для тебя интерактивную 3D-модель легендарного танка, которую можно покрутить со всех сторон, рассмотреть детали и даже сделать праздничный залп!
+            </p>
+          </div>
+
+          <!-- Clean Tank Blueprint Visual -->
+          <div class="py-4 px-6 rounded-2xl bg-white/[0.03] border border-white/10 max-w-lg mx-auto">
+            <svg class="w-64 h-28 mx-auto text-amber-300 drop-shadow-[0_0_16px_rgba(245,158,11,0.35)]" viewBox="0 0 260 95" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M25 65 L45 48 L195 48 L215 62 L205 78 L35 78 Z" fill="rgba(245,158,11,0.08)"/>
+              <rect x="42" y="64" width="156" height="14" rx="7" stroke="#38bdf8" stroke-width="1.4"/>
+              <circle cx="54" cy="71" r="4.5"/><circle cx="76" cy="71" r="4.5"/><circle cx="98" cy="71" r="4.5"/>
+              <circle cx="120" cy="71" r="4.5"/><circle cx="142" cy="71" r="4.5"/><circle cx="164" cy="71" r="4.5"/>
+              <circle cx="186" cy="71" r="4.5"/>
+              <path d="M72 48 L88 26 L156 26 L172 48 Z" fill="rgba(56,189,248,0.08)" stroke="#38bdf8"/>
+              <rect x="92" y="19" width="24" height="7" rx="1"/>
+              <line x1="168" y1="34" x2="248" y2="31" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
+              <rect x="195" y="29" width="18" height="6" rx="1" fill="#f59e0b"/>
+              <rect x="52" y="51" width="14" height="7" stroke="#fbbf24" stroke-width="1"/>
+              <rect x="69" y="51" width="14" height="7" stroke="#fbbf24" stroke-width="1"/>
+              <rect x="86" y="51" width="14" height="7" stroke="#fbbf24" stroke-width="1"/>
+            </svg>
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10">125-мм пушка 2А46М-1</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10">ДЗ «Контакт-1»</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10">Тепловизор</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button
+              id="stage-open-3d-btn"
+              type="button"
+              class="py-3.5 px-8 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-400 hover:brightness-110 text-navy-950 font-display font-bold text-sm tracking-wide shadow-[0_10px_32px_rgba(245,158,11,0.35)] transition cursor-pointer"
+            >
+              🚀 Осмотреть T-72AV в 3D
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ИНТЕРАКТИВЫ (Торт + Колесо сюрпризов) -->
+      <section id="tab-fun" class="tab-panel hidden flex-1 grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        <!-- Card 1: Interactive Birthday Cake -->
+        <div class="glass-card p-6 sm:p-7 flex flex-col items-center justify-between text-center gap-4">
+          <div class="space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs font-medium">
+              🎂 Загадай желание
+            </span>
+            <h2 class="font-serif italic font-bold text-2xl text-white pt-1">Праздничный торт</h2>
+            <p class="text-xs text-slate-400">Нажимай на огоньки свечей, чтобы задуть их все</p>
+          </div>
+
+          <div id="cake-interactive-area" class="relative mx-auto w-64 h-48 flex items-end justify-center select-none">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <div class="w-full space-y-3">
+            <div id="cake-status-text" class="text-xs sm:text-sm text-amber-200">
+              Нажимай на огоньки свечей, чтобы загадать желание! (Горит: 5 / 5)
+            </div>
+            <button
+              id="relight-cake-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-amber-200 text-xs font-semibold cursor-pointer transition"
+            >
+              🔥 Зажечь свечи заново
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Surprise Roulette -->
+        <div class="glass-card p-6 sm:p-7 flex flex-col justify-between text-center gap-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-medium">
+              🎰 Колесо сюрпризов
+            </span>
+            <span class="text-xs text-slate-400">Открыто: <strong id="trophy-spins-count" class="text-white">0</strong></span>
+          </div>
+
+          <div class="space-y-1">
+            <h2 class="font-serif italic font-bold text-2xl text-white">Праздничная рулетка</h2>
+            <p class="text-xs text-slate-400">Крути и выбивай крутые бонусы на весь 2026 год</p>
+          </div>
+
+          <div class="roulette-window rounded-xl">
+            <div class="roulette-center-needle"></div>
+            <div id="roulette-track" class="roulette-track">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div id="trophy-result-box" class="min-h-[44px] flex items-center justify-center text-xs sm:text-sm text-amber-100 bg-white/[0.04] border border-white/10 px-4 py-2 rounded-xl">
+            Нажми кнопку ниже, чтобы испытать удачу!
+          </div>
+
+          <button
+            id="spin-trophy-btn"
+            type="button"
+            class="w-full py-3 px-6 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 hover:brightness-110 text-navy-950 font-display font-bold text-sm shadow-[0_8px_24px_rgba(245,158,11,0.3)] transition cursor-pointer"
+          >
+            🎰 Крутить рулетку (бесплатно)
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 4: ПОЖЕЛАНИЯ И КОМАНДА -->
+      <section id="tab-wishes" class="tab-panel hidden flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Left: Wishes Feed & Generator -->
+        <div class="lg:col-span-7 glass-card p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif italic font-bold text-2xl text-white">Тёплые пожелания</h2>
+              <p class="text-xs text-slate-400">Поздравления от друзей и генератор тостов</p>
+            </div>
+            <button
+              id="toast-gen-btn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-semibold cursor-pointer transition"
+            >
+              🎲 Случайный тост
+            </button>
+          </div>
+
+          <div id="wishes-feed" class="flex-1 min-h-[220px] max-h-[340px] overflow-y-auto space-y-2.5 pr-1 custom-scroll">
+            <!-- Populated by app.js -->
+          </div>
+
+          <form id="wish-add-form" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/10">
+            <input
+              id="wish-author-input"
+              type="text"
+              maxlength="32"
+              placeholder="Твоё имя"
+              class="sm:w-36 bg-white/[0.05] border border-white/15 focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500"
+            />
+            <input
+              id="wish-text-input"
+              type="text"
+              maxlength="160"
+              placeholder="Написать своё поздравление Данильчику..."
+              class="flex-1 bg-white/[0.05] border border-white/15 focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-xs text-white placeholder:text-slate-500"
+            />
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-xs cursor-pointer transition shrink-0"
+            >
+              Отправить
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Team / Crew Cards -->
+        <div class="lg:col-span-5 glass-card p-6 flex flex-col gap-4">
+          <div>
+            <h2 class="font-serif italic font-bold text-2xl text-white">Команда праздника</h2>
+            <p class="text-xs text-slate-400">Главные герои сегодняшнего вечера</p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Danilchik Card -->
+            <button
+              type="button"
+              class="crew-slot w-full text-left p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition flex items-center gap-3.5 cursor-pointer"
+              data-unit="danilchik"
+            >
+              <img src="./danilchik.png" alt="Данильчик" class="w-14 h-14 rounded-xl object-cover object-top border border-amber-400/50 shrink-0" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-sm text-white">Данильчик</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300">Именинник</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5 line-clamp-2">Король вечера, чемпион кик-боксинга и главный виновник торжества.</p>
+              </div>
+            </button>
+
+            <!-- Irochka Card -->
+            <button
+              type="button"
+              class="crew-slot w-full text-left p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-rose-400/25 transition flex items-center gap-3.5 cursor-pointer"
+              data-unit="irochka"
+            >
+              <img src="./irochka.jpg" alt="Ирочка" class="w-14 h-14 rounded-xl object-cover object-top border border-rose-400/60 shrink-0" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-sm text-white">Ирочка</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-rose-500/20 text-rose-300">Супер-Союзник</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5 line-clamp-2">Прикрывает с неба, заряжает настроением и поддерживает на 100%.</p>
+              </div>
+            </button>
+
+            <!-- Friends Card -->
+            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-sky-500/25 to-emerald-500/20 border border-sky-400/35 flex items-center justify-center text-2xl shrink-0">
+                🥂
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-semibold text-sm text-white">Друзья и близкие</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300">В сборе</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Все, кто сегодня поднимает бокал за твоё здоровье и успехи!</p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="crew-escort-btn"
+            type="button"
+            class="mt-auto w-full py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 text-xs font-semibold cursor-pointer transition"
+          >
+            ✈️ Запустить эскорт Су-57 от Ирочки
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== VICTORY / SALUTE MODAL ==================== -->
+  <div
+    id="victory-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040710]/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="victory-title"
+  >
+    <div class="glass-card max-w-lg w-full p-6 sm:p-7 border border-amber-400/40 shadow-[0_0_50px_rgba(245,158,11,0.25)] relative animate-modal-in">
+      <div class="text-center border-b border-white/10 pb-4 mb-4">
+        <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold mb-2">
+          🎉 Праздничный салют
+        </div>
+        <h2 id="victory-title" class="font-serif italic font-bold text-2xl sm:text-3xl text-amber-300">
+          С Днём Рождения, Данильчик!
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Пусть 2026 год будет полон побед, здоровья и счастливых моментов!
+        </p>
+      </div>
+
+      <div class="space-y-2.5 mb-5 text-sm">
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+          <span class="text-slate-200">✨ Настроение</span>
+          <span class="font-semibold text-emerald-300">+1 000 000 Счастья</span>
+        </div>
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sky-500/10 border border-sky-400/25">
+          <span class="text-slate-200">🍀 Удача</span>
+          <span class="font-semibold text-sky-300">Максимальный уровень</span>
+        </div>
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-rose-500/10 border border-rose-400/25">
+          <span class="text-slate-200">⚡ Поддержка</span>
+          <span class="font-semibold text-rose-300">Ирочка рядом 100%</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="more-confetti-btn"
+          type="button"
+          class="px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white text-xs font-semibold transition cursor-pointer"
+        >
+          🎆 Ещё салют!
+        </button>
+        <button
+          id="close-victory-btn"
+          type="button"
+          class="px-6 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-bold transition cursor-pointer"
+        >
+          Вернуться
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GIFTS UNBOXING MODAL ==================== -->
+  <div
+    id="gifts-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040710]/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gifts-title"
+  >
+    <div class="glass-card max-w-lg w-full p-6 border border-amber-400/40 shadow-[0_0_50px_rgba(245,158,11,0.25)] relative animate-modal-in">
+      <div class="text-center border-b border-white/10 pb-3 mb-4">
+        <div class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/25 to-rose-500/25 border border-amber-400/40 text-amber-200 text-xs font-semibold mb-2">
+          Праздничный сюрприз
+        </div>
+        <h2 id="gifts-title" class="font-serif italic font-bold text-2xl text-white">
+          🎁 Подарок для Данильчика
+        </h2>
+        <p class="text-xs text-slate-300 mt-1">
+          Распакуй коробку, чтобы осмотреть подарок в 3D!
+        </p>
+      </div>
+
+      <div id="gifts-grid" class="grid grid-cols-1 gap-3.5 mb-5">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="flex items-center justify-center">
+        <button
+          id="close-gifts-btn"
+          type="button"
+          class="px-6 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-slate-200 text-xs font-semibold transition cursor-pointer"
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACHIEVEMENTS MODAL (via "Ещё") ==================== -->
+  <div
+    id="achievements-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040710]/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="glass-card max-w-3xl w-full max-h-[85vh] flex flex-col p-6 border border-white/15 relative animate-modal-in">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+        <div>
+          <h2 class="font-serif italic font-bold text-2xl text-white">🏆 Достижения праздника</h2>
+          <p id="ach-progress-pill" class="text-xs text-amber-300 mt-0.5">Открыто: 0 / 8</p>
+        </div>
+        <button id="close-achievements-btn" type="button" class="px-3 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-xs text-slate-200 cursor-pointer">
+          ✕ Закрыть
+        </button>
+      </div>
+      <div id="site-achievements-grid" class="overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1 custom-scroll">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXTRAS MODAL: RADIO CHAT & TASKS (via "Ещё") ==================== -->
+  <div
+    id="extras-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#040710]/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="glass-card max-w-3xl w-full max-h-[85vh] flex flex-col p-6 border border-white/15 relative animate-modal-in">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+        <div>
+          <h2 class="font-serif italic font-bold text-2xl text-white">📻 Радиочат и мини-задания</h2>
+          <p class="text-xs text-slate-400">Пасхалки для ценителей</p>
+        </div>
+        <button id="close-extras-btn" type="button" class="px-3 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-xs text-slate-200 cursor-pointer">
+          ✕ Закрыть
+        </button>
+      </div>
+
+      <div class="overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 pr-1 custom-scroll">
+        <!-- Radio Chat -->
+        <div class="flex flex-col gap-2.5 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-amber-300">Праздничный радиочат</div>
+          <div id="battle-chat-log" class="flex-1 min-h-[160px] max-h-[220px] overflow-y-auto space-y-2 text-xs custom-scroll"></div>
+          <form id="chat-send-form" class="flex gap-1.5">
+            <input id="chat-custom-input" type="text" maxlength="140" placeholder="Сообщение в радиочат..." class="flex-1 bg-white/[0.05] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-500 text-navy-950 font-bold text-xs cursor-pointer">▸</button>
+          </form>
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
+            <button type="button" class="radio-btn" data-radio="[T-1-4] С Днём Рождения!" data-msg="Данильчик, с Днём Рождения! Побед на всех фронтах!">[T-1-4] С ДР!</button>
+            <button type="button" class="radio-btn" data-radio="[T-4-2] В атаку на торт!" data-msg="В атаку на торт! Хватит на всех!">[T-4-2] Торт!</button>
+            <button type="button" class="radio-btn" data-radio="[T-3-1] Никакого кринжа!" data-msg="Никакого кринжа! Только топовый праздник!">[T-3-1] Топ!</button>
+            <button type="button" id="radio-irochka-btn" class="radio-btn border-rose-500/40 text-rose-200" data-radio="[T-2-1] Поддержка Ирочки!" data-msg="Ирочка на связи! Лазерный салют и эскорт Су-57! ⚡">[T-2-1] Ирочка!</button>
+          </div>
+        </div>
+
+        <!-- Birthday Tasks -->
+        <div class="flex flex-col gap-2.5 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+          <div class="text-xs font-semibold text-sky-300">Задачи праздника</div>
+          <label class="task-item">
+            <input type="checkbox" class="task-check" checked />
+            <span>Принять главное поздравление и улыбнуться</span>
+          </label>
+          <label class="task-item">
+            <input type="checkbox" class="task-check" />
+            <span>Осмотреть 3D-подарок T-72AV (TURMS-T)</span>
+          </label>
+          <label class="task-item">
+            <input type="checkbox" class="task-check" />
+            <span>Задуть все 5 свечей на торте</span>
+          </label>
+          <label class="task-item">
+            <input type="checkbox" class="task-check" />
+            <span>Крутануть колесо сюрпризов</span>
+          </label>
+          <label class="task-item">
+            <input type="checkbox" class="task-check" />
+            <span>Запустить праздничный салют!</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3D TANK INSPECTOR MODAL ==================== -->
+  <div
+    id="tank-3d-modal"
+    class="fixed inset-0 z-[55] hidden items-center justify-center p-2 sm:p-5 bg-[#02050c]/90 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tank-3d-title"
+  >
+    <div class="hud-panel hud-panel-corners max-w-6xl w-full h-[90vh] flex flex-col border-cyan-400/55 shadow-[0_0_60px_rgba(0,229,255,0.22)] relative overflow-hidden animate-modal-in">
+      <!-- Top HUD Bar -->
+      <div class="px-4 py-3 border-b border-cyan-500/25 flex flex-wrap items-center justify-between gap-2 bg-navy-950/80">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-2 py-0.5 bg-amber-500 text-navy-950 font-hud font-bold text-[10px] tracking-widest rounded">ПОДАРОК • 3D ОСМОТР</span>
+          <h2 id="tank-3d-title" class="font-hud font-bold text-base sm:text-xl text-white tracking-wider">T-72AV (TURMS-T)</h2>
+          <span class="hidden md:inline-block px-2 py-0.5 bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-hud text-[11px] rounded">125-мм 2А46М-1</span>
+          <span class="hidden lg:inline-block px-2 py-0.5 bg-amber-500/15 border border-amber-400/40 text-amber-300 font-hud text-[11px] rounded">ДЗ «Контакт-1» • Тепловизор</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="tank-fire-btn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-navy-950 font-hud text-xs font-bold tracking-wider shadow-[0_0_16px_rgba(245,158,11,0.45)] transition cursor-pointer"
+          >
+            🔥 ЗАЛП 125-ММ!
+          </button>
+          <button
+            id="close-tank-3d-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/60 text-rose-200 font-hud text-xs font-bold tracking-wider transition cursor-pointer"
+          >
+            ✕ ЗАКРЫТЬ
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Viewport Stage -->
+      <div id="tank-3d-stage" class="relative flex-1 w-full overflow-hidden bg-[radial-gradient(ellipse_at_50%_58%,#2a1e18_0%,#141019_58%,#07060b_100%)]">
+        <canvas id="tank-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+        <!-- Tactical Loader Overlay -->
+        <div id="tank-3d-loader" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#040914]/92 backdrop-blur-sm">
+          <div class="w-12 h-12 rounded-full border-2 border-cyan-400/30 border-t-amber-400 animate-spin mb-3"></div>
+          <div class="font-hud text-sm font-bold tracking-widest text-cyan-300">ЗАГРУЗКА 3D-МОДЕЛИ T-72AV (TURMS-T)...</div>
+          <div id="tank-3d-loader-sub" class="font-hud text-xs text-slate-400 mt-1">Подготовка геометрии и камуфляжа</div>
+        </div>
+
+        <!-- Corner Telemetry & Controls Hint -->
+        <div class="absolute top-3 left-3 pointer-events-none font-hud text-[10px] text-cyan-300/85 bg-navy-950/75 border border-cyan-500/30 px-2.5 py-1 rounded">
+          3D-ПОДАРОК • <span id="tank-3d-mode-tag">КАМУФЛЯЖ</span>
+        </div>
+        <div class="absolute top-3 right-3 pointer-events-none font-hud text-[10px] text-amber-300/90 bg-navy-950/75 border border-amber-500/30 px-2.5 py-1 rounded hidden sm:block">
+          ЛКМ — вращать • Колёсико — зум • ПКМ — сдвиг
+        </div>
+      </div>
+
+      <!-- Bottom Control Bar -->
+      <div class="px-4 py-2.5 border-t border-cyan-500/25 bg-navy-950/90 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-hud text-[10px] text-slate-400 mr-1 uppercase tracking-wider">Ракурс:</span>
+          <button type="button" data-cam="hero" class="tank-cam-btn px-2.5 py-1 rounded bg-cyan-500/25 border border-cyan-400/70 text-cyan-200 font-hud text-[11px] font-bold cursor-pointer">Общий</button>
+          <button type="button" data-cam="front" class="tank-cam-btn px-2.5 py-1 rounded bg-navy-900/80 border border-cyan-500/35 hover:border-cyan-400 text-slate-200 font-hud text-[11px] font-bold cursor-pointer">Спереди</button>
+          <button type="button" data-cam="side" class="tank-cam-btn px-2.5 py-1 rounded bg-navy-900/80 border border-cyan-500/35 hover:border-cyan-400 text-slate-200 font-hud text-[11px] font-bold cursor-pointer">Сбоку</button>
+          <button type="button" data-cam="rear" class="tank-cam-btn px-2.5 py-1 rounded bg-navy-900/80 border border-cyan-500/35 hover:border-cyan-400 text-slate-200 font-hud text-[11px] font-bold cursor-pointer">Корма</button>
+          <button type="button" data-cam="top" class="tank-cam-btn px-2.5 py-1 rounded bg-navy-900/80 border border-cyan-500/35 hover:border-cyan-400 text-slate-200 font-hud text-[11px] font-bold cursor-pointer">Сверху</button>
+          <button type="button" data-cam="turret" class="tank-cam-btn px-2.5 py-1 rounded bg-navy-900/80 border border-cyan-500/35 hover:border-cyan-400 text-slate-200 font-hud text-[11px] font-bold cursor-pointer">Башня</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center bg-navy-900/90 border border-cyan-500/35 p-0.5 rounded">
+            <button type="button" data-render-mode="camo" class="tank-render-btn px-2 py-0.5 font-hud text-[11px] font-bold bg-cyan-500/25 text-cyan-200 rounded-sm cursor-pointer">Камуфляж</button>
+            <button type="button" data-render-mode="wire" class="tank-render-btn px-2 py-0.5 font-hud text-[11px] font-bold text-slate-300 hover:text-white cursor-pointer">Чертёж</button>
+            <button type="button" data-render-mode="thermal" class="tank-render-btn px-2 py-0.5 font-hud text-[11px] font-bold text-slate-300 hover:text-white cursor-pointer">Тепловизор</button>
+          </div>
+          <button
+            id="tank-autorotate-btn"
+            type="button"
+            class="px-3 py-1 rounded bg-slate-800 border border-slate-500/50 text-slate-300 font-hud text-[11px] font-bold cursor-pointer"
+          >
+            ВРАЩЕНИЕ: ВЫКЛ
+          </button>
+          <button
+            id="tank-reset-cam-btn"
+            type="button"
+            class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-500/50 text-slate-200 font-hud text-[11px] font-bold cursor-pointer"
+          >
+            СБРОС
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+newmtl f22b3c8d-ce30-4e8f-bf12-6b3d1460aeb8
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/t_72b_1989_body_c_ussr_camo_desert_syrian_green_brown_yellow.jpg
+map_Ks textures/t_72b_1989_body_n_s.jpg
+map_normal textures/t_72b_1989_body_n_n.jpg
+map_ao textures/t_72b_1989_body_ao_ao.jpg
+
+newmtl c4b4179b-1b48-4f47-a8bb-6048f0b1f8f7
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/t_72av_turms_turret_c_ussr_camo_desert_syrian_green_brown_yellow.jpg
+map_Ks textures/t_72av_turms_turret_n_s.jpg
+map_normal textures/t_72av_turms_turret_n_n.jpg
+map_ao textures/t_72av_turms_turret_ao_ao.jpg
+
+newmtl 0debe356-6d55-4760-998a-a61ab669a5a1
+Kd 0.000 0.000 0.000
+Ks 0.000 0.000 0.000
+Ns 255
+Ke 0.000 0.000 0.000
+d 0.2
+
+newmtl 104af3b0-2d0d-453d-973a-bdc18e2b8f3b
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/t_72av_turms_gun_c_ussr_camo_desert_syrian_green_brown_yellow.jpg
+map_Ks textures/t_72av_turms_gun_n_s.jpg
+map_normal textures/t_72av_turms_gun_n_n.jpg
+map_ao textures/t_72av_turms_gun_ao_ao.jpg
+
+newmtl 0fbc42be-82eb-4cd7-ad90-071f6123d979
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/smooth_barrel_a_c.jpg
+map_Ks textures/smooth_barrel_a_n_s.jpg
+map_normal textures/smooth_barrel_a_n_n.jpg
+map_ao textures/smooth_barrel_a_n_ao.jpg
+
+newmtl a79831dd-1144-4e31-9ab0-b2c142d59d51
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/mg_pkt_c.jpg
+map_Ks textures/mg_pkt_n_s.jpg
+map_normal textures/mg_pkt_n_n.jpg
+map_ao textures/mg_pkt_n_ao.jpg
+
+newmtl 090723c5-76a0-4ab5-bdcb-a08eecc4cb4d
+Kd 1.000 1.000 1.000
+Ks 0.000 0.000 0.000
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/mg_nsvt_mount_c_ussr_camo_desert_syrian_green_brown_yellow.jpg
+map_Ks textures/mg_nsvt_mount_n_s.jpg
+map_normal textures/mg_nsvt_mount_n_n.jpg
+map_ao textures/mg_nsvt_mount_ao_ao.jpg
+
+newmtl d240b969-d6ed-4cdd-a774-27c09f60904d
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/mg_nsvt_c.jpg
+map_Ks textures/mg_nsvt_n_s.jpg
+map_normal textures/mg_nsvt_n_n.jpg
+map_ao textures/mg_nsvt_n_ao.jpg
+
+newmtl bf0a103a-bef7-441e-a092-9754ef38b43d
+Kd 0.000 0.000 0.000
+Ks 1.000 1.000 1.000
+Ns 255
+Ke 0.000 0.000 0.000
+d 0.15
+map_Kd textures/us_turret_glass_c.jpg
+map_Ks textures/us_turret_glass_n_s.jpg
+map_normal textures/us_turret_glass_n_n.jpg
+map_d textures/us_turret_glass_c_a.png
+
+newmtl 72f5bc4e-e32b-4230-a08a-396edcd5a0b0
+Kd 0.000 0.000 0.000
+Ks 0.000 0.000 0.000
+Ns 255
+Ke 0.000 0.000 0.000
+d 1
+
+newmtl fe3d8821-b21e-43c8-be7d-36162cd71d48
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/headlight_glass_c.jpg
+map_Ks textures/headlight_glass_n_s.jpg
+map_normal textures/headlight_glass_n_n.jpg
+map_ao textures/headlight_glass_n_ao.jpg
+
+newmtl 6d19a766-808b-49a2-a3e6-3e968f747a73
+Kd 0.000 0.000 0.000
+Ks 1.000 1.000 1.000
+Ns 255
+Ke 0.000 0.000 0.000
+d 0.15
+map_Kd textures/headlight_glass_c.jpg
+map_Ks textures/headlight_glass_n_s.jpg
+map_normal textures/headlight_glass_n_n.jpg
+map_d textures/headlight_glass_c_a.png
+
+newmtl 50958a18-e467-4b11-8af4-166c44f7c0df
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/t_72av_turms_body_c_ussr_camo_desert_syrian_green_brown_yellow.jpg
+map_Ks textures/t_72av_turms_body_n_s.jpg
+map_normal textures/t_72av_turms_body_n_n.jpg
+map_ao textures/t_72av_turms_body_ao_ao.jpg
+
+newmtl 35394c48-4de5-4ee4-8c29-cf4afc1a1dd0
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/net_f_c.jpg
+map_Ks textures/net_f_n_s.jpg
+map_normal textures/net_f_n_n.jpg
+map_ao textures/net_f_ao_ao.jpg
+map_d textures/net_f_c_a.png
+
+newmtl 3582467f-efeb-4bb3-a0af-4c5cbd9fcb31
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/ussr_t_72a_track_c.jpg
+map_Ks textures/ussr_t_72a_track_n_s.jpg
+map_normal textures/ussr_t_72a_track_n_n.jpg
+map_ao textures/ussr_t_72a_track_ao_ao.jpg
+map_d textures/ussr_t_72a_track_c_a.png
+
+newmtl e9af3664-8552-4223-8282-02468a5f2da0
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/ussr_t_72a_track_c.jpg
+map_Ks textures/ussr_t_72a_track_n_s.jpg
+map_normal textures/ussr_t_72a_track_n_n.jpg
+map_ao textures/ussr_t_72a_track_ao_ao.jpg
+map_d textures/ussr_t_72a_track_c_a.png
+
+newmtl 8d8a39a5-de28-4022-ae5e-9590db7a08dc
+Kd 0.000 0.000 0.000
+Ks 1.000 1.000 1.000
+Ns 255
+Ke 0.000 0.000 0.000
+d 0.15
+map_Kd textures/us_turret_glass_c.jpg
+map_d textures/us_turret_glass_c_a.png
+
+newmtl c24b2aa8-7da7-4727-be5c-b7d0c536a495
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/t_72av_turms_gun_c_ussr_camo_desert_syrian_green_brown_yellow.jpg
+map_Ks textures/t_72av_turms_gun_n_s.jpg
+map_normal textures/t_72av_turms_gun_n_n.jpg
+map_ao textures/t_72av_turms_gun_ao_ao.jpg
+
+newmtl 8e3a7802-57ad-4d3c-835a-a15fb044eb3b
+Kd 1.000 1.000 1.000
+Ks 0.502 0.502 0.502
+Ns 30
+Ke 0.000 0.000 0.000
+map_Kd textures/t_72av_turms_turret_c_ussr_camo_desert_syrian_green_brown_yellow.jpg
+map_Ks textures/t_72av_turms_turret_n_s.jpg
+map_normal textures/t_72av_turms_turret_n_n.jpg
+map_ao textures/t_72av_turms_turret_ao_ao.jpg
+
